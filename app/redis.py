@@ -57,16 +57,4 @@ class RedisClient:
             print(e)
             return 0
     
-    async def get_stats(self):
-        try:
-            info = await self.redis.info()
-            return {
-                "redis_version": info.get("redis_version"),
-                "connected_clients": info.get("connected_clients"),
-                "used_memory_human": info.get("used_memory_human"),
-                "total_keys": await self.redis.dbsize(),
-                "uptime_in_seconds": info.get("uptime_in_seconds")
-            }
-        except Exception as e:
-            print(e)
-            return None
+
